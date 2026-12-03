@@ -1,0 +1,7 @@
+# Probe these first; keep the 3 with the best yield after filtering.
+# Record the final choice in the README.
+repos:
+  - slug: pallets/flask
+  - slug: pallets/click
+  - slug: encode/httpx
+  - slug: psf/requests
