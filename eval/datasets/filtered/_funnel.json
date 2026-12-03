@@ -1,0 +1,53 @@
+{
+  "pallets/flask": {
+    "scanned": 946,
+    "kept": 33,
+    "dropped": {
+      "no_closing_pr": 777,
+      "short_body": 65,
+      "pr_not_on_default_branch": 60,
+      "no_merged_pr": 1,
+      "bot_issue": 4,
+      "no_python_source_change": 4,
+      "too_many_gold_files": 1,
+      "multiple_merged_prs": 1
+    }
+  },
+  "pallets/click": {
+    "scanned": 869,
+    "kept": 73,
+    "dropped": {
+      "short_body": 49,
+      "no_closing_pr": 588,
+      "multiple_merged_prs": 12,
+      "pr_not_on_default_branch": 133,
+      "no_python_source_change": 7,
+      "too_many_gold_files": 2,
+      "no_merged_pr": 5
+    }
+  },
+  "encode/httpx": {
+    "scanned": 621,
+    "kept": 138,
+    "dropped": {
+      "no_merged_pr": 2,
+      "no_closing_pr": 401,
+      "short_body": 46,
+      "no_python_source_change": 24,
+      "too_many_gold_files": 4,
+      "multiple_merged_prs": 4,
+      "renamed_source_file": 2
+    }
+  },
+  "psf/requests": {
+    "scanned": 1058,
+    "kept": 16,
+    "dropped": {
+      "short_body": 107,
+      "no_closing_pr": 908,
+      "no_python_source_change": 13,
+      "no_merged_pr": 2,
+      "pr_not_on_default_branch": 12
+    }
+  }
+}
