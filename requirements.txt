@@ -1,0 +1,10 @@
+requests
+pyyaml
+python-dotenv
+numpy
+pandas
+tqdm
+sentence-transformers
+chromadb
+rank-bm25
+pytest

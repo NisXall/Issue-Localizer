@@ -1,0 +1,17 @@
+# PROJECT_STATE (paste this at the start of any new chat)
+
+Project: issue-to-code localizer for Python repos (research pilot study).
+Question: which retrieval components (dense, BM25, RRF, issue-aware query,
+reranker, import graph) improve file-level localization of GitHub issues?
+Ground truth: Python source files modified by the merged PR that closed the issue.
+Index the repo at the PR's base commit (no leakage). Time split: oldest 60% dev, newest 40% test.
+
+Scope: 3 repos (probing flask, click, httpx, requests), ~60 issues.
+Hardware: RTX 4060, 3-4 h/day. Code is generated with Claude; I must understand it.
+
+## Decisions
+- (none yet)
+
+## Progress
+- [ ] Day 1: env set up, dataset pipeline run
+Latest numbers: none yet
