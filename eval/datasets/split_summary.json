@@ -1,0 +1,49 @@
+{
+  "seed": 0,
+  "per_repo": 30,
+  "dev_frac": 0.6,
+  "repos": {
+    "encode/httpx": {
+      "available": 138,
+      "used": 30,
+      "dev": 18,
+      "test": 12,
+      "dev_range": [
+        "2020-01-22",
+        "2021-09-03"
+      ],
+      "test_range": [
+        "2021-11-06",
+        "2023-10-07"
+      ]
+    },
+    "pallets/click": {
+      "available": 73,
+      "used": 30,
+      "dev": 18,
+      "test": 12,
+      "dev_range": [
+        "2021-05-12",
+        "2024-11-20"
+      ],
+      "test_range": [
+        "2024-12-20",
+        "2026-06-18"
+      ]
+    },
+    "pallets/flask": {
+      "available": 33,
+      "used": 30,
+      "dev": 18,
+      "test": 12,
+      "dev_range": [
+        "2021-02-03",
+        "2023-02-26"
+      ],
+      "test_range": [
+        "2023-03-04",
+        "2026-07-13"
+      ]
+    }
+  }
+}
