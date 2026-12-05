@@ -1,0 +1,2365 @@
+{
+  "config": {
+    "name": "A_dense",
+    "method": "dense",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "aggregation": "max"
+  },
+  "split": "dev",
+  "git": {
+    "commit": "160f717caa0b6fed6688b03a82cf8c9d0ffb8b6a",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "torch": "2.11.0+cu128",
+    "sentence_transformers": "6.3.0"
+  },
+  "n_issues": 52,
+  "n_skipped_unverified": 2,
+  "skipped": [
+    "encode/httpx#859",
+    "encode/httpx#1387"
+  ],
+  "metrics": {
+    "hit@1": 0.6153846153846154,
+    "recall@1": 0.47435897435897434,
+    "hit@5": 0.9230769230769231,
+    "recall@5": 0.8878205128205128,
+    "hit@10": 0.9615384615384616,
+    "recall@10": 0.9503205128205128,
+    "mrr": 0.7495950630566015,
+    "ndcg@10": 0.7851568633168754,
+    "n": 52
+  },
+  "ci95": {
+    "hit@10": [
+      0.9615384615384616,
+      0.9038461538461539,
+      1.0
+    ],
+    "mrr": [
+      0.7495950630566015,
+      0.6581211149961151,
+      0.8352266190006574
+    ]
+  },
+  "latency": {
+    "median_ms": 16.62479998776689,
+    "p95_ms": 21.768525014340412
+  },
+  "issues": [
+    {
+      "key": "encode/httpx#790",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_api.py",
+        "httpx/_auth.py",
+        "httpx/_models.py",
+        "httpx/_content_streams.py",
+        "httpx/_exceptions.py",
+        "httpx/_types.py",
+        "httpx/_utils.py",
+        "httpx/_status_codes.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/__init__.py",
+        "httpx/_config.py",
+        "httpx/__version__.py",
+        "httpx/_decoders.py"
+      ],
+      "n_ranked": 15,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1417.1,
+        "index_embed": 1201.61,
+        "embed_query": 60.65,
+        "score": 0.55,
+        "query_total": 61.2
+      }
+    },
+    {
+      "key": "encode/httpx#802",
+      "gold": [
+        "httpx/_auth.py",
+        "httpx/_client.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_auth.py",
+        "httpx/_exceptions.py",
+        "httpx/_models.py",
+        "httpx/_api.py",
+        "httpx/_dispatch/http2.py",
+        "httpx/_dispatch/http11.py",
+        "httpx/_content_streams.py",
+        "httpx/_backends/asyncio.py",
+        "httpx/_dispatch/asgi.py",
+        "httpx/_config.py",
+        "httpx/_backends/trio.py",
+        "httpx/_dispatch/proxy_http.py",
+        "httpx/_dispatch/connection_pool.py",
+        "httpx/__init__.py",
+        "httpx/_decoders.py",
+        "httpx/_dispatch/urllib3.py",
+        "httpx/_dispatch/connection.py",
+        "httpx/_status_codes.py",
+        "httpx/_backends/auto.py"
+      ],
+      "n_ranked": 25,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1841.67,
+        "index_embed": 449.13,
+        "embed_query": 15.12,
+        "score": 0.39,
+        "query_total": 15.51
+      }
+    },
+    {
+      "key": "encode/httpx#824",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_dispatch/connection_pool.py",
+        "httpx/_backends/asyncio.py",
+        "httpx/_config.py",
+        "httpx/_dispatch/http11.py",
+        "httpx/_dispatch/http2.py",
+        "httpx/_dispatch/proxy_http.py",
+        "httpx/_exceptions.py",
+        "httpx/_dispatch/urllib3.py",
+        "httpx/_dispatch/connection.py",
+        "httpx/_status_codes.py",
+        "httpx/_dispatch/base.py",
+        "httpx/_backends/trio.py",
+        "httpx/_dispatch/asgi.py",
+        "httpx/__init__.py",
+        "httpx/_content_streams.py",
+        "httpx/_backends/base.py",
+        "httpx/_models.py",
+        "httpx/_utils.py",
+        "httpx/_dispatch/wsgi.py"
+      ],
+      "n_ranked": 25,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 470.91,
+        "index_embed": 46.64,
+        "embed_query": 16.96,
+        "score": 0.38,
+        "query_total": 17.34
+      }
+    },
+    {
+      "key": "encode/httpx#862",
+      "gold": [
+        "httpx/_content_streams.py"
+      ],
+      "top20": [
+        "httpx/_content_streams.py",
+        "httpx/_exceptions.py",
+        "httpx/_dispatch/http2.py",
+        "httpx/_client.py",
+        "httpx/_models.py",
+        "httpx/_api.py",
+        "httpx/_dispatch/http11.py",
+        "httpx/_decoders.py",
+        "httpx/_dispatch/urllib3.py",
+        "httpx/_backends/trio.py",
+        "httpx/_dispatch/asgi.py",
+        "httpx/_utils.py",
+        "httpx/_status_codes.py",
+        "httpx/_backends/asyncio.py",
+        "httpx/_dispatch/proxy_http.py",
+        "httpx/_backends/base.py",
+        "httpx/_auth.py",
+        "httpx/_dispatch/base.py",
+        "httpx/_dispatch/connection.py",
+        "httpx/_dispatch/connection_pool.py"
+      ],
+      "n_ranked": 25,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 348.47,
+        "index_embed": 31.3,
+        "embed_query": 17.65,
+        "score": 0.37,
+        "query_total": 18.02
+      }
+    },
+    {
+      "key": "encode/httpx#1043",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_types.py"
+      ],
+      "top20": [
+        "httpx/_utils.py",
+        "httpx/_client.py",
+        "httpx/_config.py",
+        "httpx/_api.py",
+        "httpx/_transports/urllib3.py",
+        "httpx/_types.py",
+        "httpx/_exceptions.py",
+        "httpx/_status_codes.py",
+        "httpx/_models.py",
+        "httpx/__init__.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_auth.py",
+        "httpx/_decoders.py",
+        "httpx/_content_streams.py",
+        "httpx/__version__.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6052602440527057
+      },
+      "timings_ms": {
+        "load_chunks": 1085.52,
+        "index_embed": 140.54,
+        "embed_query": 17.81,
+        "score": 0.27,
+        "query_total": 18.08
+      }
+    },
+    {
+      "key": "encode/httpx#1093",
+      "gold": [
+        "httpx/_config.py"
+      ],
+      "top20": [
+        "httpx/_config.py",
+        "httpx/_exceptions.py",
+        "httpx/_transports/urllib3.py",
+        "httpx/_client.py",
+        "httpx/_models.py",
+        "httpx/_utils.py",
+        "httpx/__init__.py",
+        "httpx/_api.py",
+        "httpx/_status_codes.py",
+        "httpx/__version__.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_decoders.py",
+        "httpx/_auth.py",
+        "httpx/_content_streams.py",
+        "httpx/_types.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 801.07,
+        "index_embed": 108.52,
+        "embed_query": 13.05,
+        "score": 0.3,
+        "query_total": 13.34
+      }
+    },
+    {
+      "key": "encode/httpx#1105",
+      "gold": [
+        "httpx/_utils.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_utils.py",
+        "httpx/_types.py",
+        "httpx/_models.py",
+        "httpx/_config.py",
+        "httpx/_exceptions.py",
+        "httpx/_api.py",
+        "httpx/_status_codes.py",
+        "httpx/_transports/urllib3.py",
+        "httpx/_auth.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_decoders.py",
+        "httpx/_content_streams.py",
+        "httpx/__init__.py",
+        "httpx/__version__.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 484.72,
+        "index_embed": 50.06,
+        "embed_query": 14.76,
+        "score": 0.29,
+        "query_total": 15.05
+      }
+    },
+    {
+      "key": "encode/httpx#1203",
+      "gold": [
+        "httpx/_models.py"
+      ],
+      "top20": [
+        "httpx/_models.py",
+        "httpx/_api.py",
+        "httpx/_client.py",
+        "httpx/_content_streams.py",
+        "httpx/_auth.py",
+        "httpx/_utils.py",
+        "httpx/_exceptions.py",
+        "httpx/_types.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_config.py",
+        "httpx/_status_codes.py",
+        "httpx/_decoders.py",
+        "httpx/_transports/urllib3.py",
+        "httpx/__init__.py",
+        "httpx/_transports/asgi.py",
+        "httpx/__version__.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 917.56,
+        "index_embed": 85.84,
+        "embed_query": 18.27,
+        "score": 0.31,
+        "query_total": 18.58
+      }
+    },
+    {
+      "key": "encode/httpx#1303",
+      "gold": [
+        "httpx/__init__.py"
+      ],
+      "top20": [
+        "httpx/_models.py",
+        "httpx/_api.py",
+        "httpx/_client.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_utils.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_config.py",
+        "httpx/__version__.py",
+        "httpx/_content.py",
+        "httpx/_exceptions.py",
+        "httpx/_auth.py",
+        "httpx/_status_codes.py",
+        "httpx/__init__.py",
+        "httpx/_types.py",
+        "httpx/_decoders.py",
+        "httpx/_multipart.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.07692307692307693,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1093.97,
+        "index_embed": 441.82,
+        "embed_query": 15.31,
+        "score": 0.29,
+        "query_total": 15.6
+      }
+    },
+    {
+      "key": "encode/httpx#1311",
+      "gold": [
+        "httpx/_models.py"
+      ],
+      "top20": [
+        "httpx/_exceptions.py",
+        "httpx/_client.py",
+        "httpx/_api.py",
+        "httpx/_auth.py",
+        "httpx/_utils.py",
+        "httpx/_models.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_config.py",
+        "httpx/__init__.py",
+        "httpx/__version__.py",
+        "httpx/_status_codes.py",
+        "httpx/_types.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_decoders.py",
+        "httpx/_content.py",
+        "httpx/_multipart.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222
+      },
+      "timings_ms": {
+        "load_chunks": 680.4,
+        "index_embed": 48.07,
+        "embed_query": 15.66,
+        "score": 0.3,
+        "query_total": 15.96
+      }
+    },
+    {
+      "key": "encode/httpx#1317",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_models.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_exceptions.py",
+        "httpx/_config.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_api.py",
+        "httpx/__init__.py",
+        "httpx/_utils.py",
+        "httpx/_status_codes.py",
+        "httpx/_decoders.py",
+        "httpx/_content.py",
+        "httpx/_auth.py",
+        "httpx/_types.py",
+        "httpx/_multipart.py",
+        "httpx/__version__.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 473.02,
+        "index_embed": 33.53,
+        "embed_query": 14.68,
+        "score": 0.3,
+        "query_total": 14.98
+      }
+    },
+    {
+      "key": "encode/httpx#1395",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_config.py"
+      ],
+      "top20": [
+        "httpx/_config.py",
+        "httpx/_client.py",
+        "httpx/_exceptions.py",
+        "httpx/_auth.py",
+        "httpx/_models.py",
+        "httpx/_api.py",
+        "httpx/__init__.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_types.py",
+        "httpx/_utils.py",
+        "httpx/_status_codes.py",
+        "httpx/_content.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_decoders.py",
+        "httpx/_multipart.py",
+        "httpx/__version__.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 229.78,
+        "index_embed": 0.29,
+        "embed_query": 13.13,
+        "score": 0.29,
+        "query_total": 13.42
+      }
+    },
+    {
+      "key": "encode/httpx#1502",
+      "gold": [
+        "httpx/_types.py"
+      ],
+      "top20": [
+        "httpx/_config.py",
+        "httpx/_utils.py",
+        "httpx/_auth.py",
+        "httpx/_client.py",
+        "httpx/_api.py",
+        "httpx/_transports/default.py",
+        "httpx/_exceptions.py",
+        "httpx/__init__.py",
+        "httpx/_types.py",
+        "httpx/_models.py",
+        "httpx/__version__.py",
+        "httpx/_content.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_decoders.py",
+        "httpx/_status_codes.py",
+        "httpx/_multipart.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_transports/mock.py"
+      ],
+      "n_ranked": 18,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.1111111111111111,
+        "ndcg@10": 0.3010299956639812
+      },
+      "timings_ms": {
+        "load_chunks": 627.6,
+        "index_embed": 106.96,
+        "embed_query": 16.57,
+        "score": 0.32,
+        "query_total": 16.89
+      }
+    },
+    {
+      "key": "encode/httpx#1615",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_transports/base.py",
+        "httpx/_exceptions.py",
+        "httpx/_config.py",
+        "httpx/_api.py",
+        "httpx/_transports/default.py",
+        "httpx/_models.py",
+        "httpx/_transports/asgi.py",
+        "httpx/__init__.py",
+        "httpx/_auth.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/__version__.py",
+        "httpx/_content.py",
+        "httpx/_transports/mock.py",
+        "httpx/_compat.py",
+        "httpx/_utils.py",
+        "httpx/_status_codes.py",
+        "httpx/_types.py",
+        "httpx/_decoders.py",
+        "httpx/_multipart.py"
+      ],
+      "n_ranked": 20,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1331.29,
+        "index_embed": 432.08,
+        "embed_query": 12.74,
+        "score": 0.34,
+        "query_total": 13.08
+      }
+    },
+    {
+      "key": "encode/httpx#1686",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_compat.py",
+        "httpx/_config.py"
+      ],
+      "top20": [
+        "httpx/_models.py",
+        "httpx/_client.py",
+        "httpx/_exceptions.py",
+        "httpx/_config.py",
+        "httpx/_status_codes.py",
+        "httpx/_transports/default.py",
+        "httpx/_auth.py",
+        "httpx/_transports/mock.py",
+        "httpx/_api.py",
+        "httpx/_utils.py",
+        "httpx/_transports/base.py",
+        "httpx/_content.py",
+        "httpx/__init__.py",
+        "httpx/_transports/wsgi.py",
+        "httpx/_types.py",
+        "httpx/_decoders.py",
+        "httpx/_transports/asgi.py",
+        "httpx/__version__.py",
+        "httpx/_compat.py",
+        "httpx/_multipart.py"
+      ],
+      "n_ranked": 20,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 0.6666666666666666,
+        "hit@10": 1.0,
+        "recall@10": 0.6666666666666666,
+        "mrr": 0.5,
+        "ndcg@10": 0.49818925746641285
+      },
+      "timings_ms": {
+        "load_chunks": 670.63,
+        "index_embed": 71.47,
+        "embed_query": 14.27,
+        "score": 0.35,
+        "query_total": 14.61
+      }
+    },
+    {
+      "key": "encode/httpx#1833",
+      "gold": [
+        "httpx/_urls.py"
+      ],
+      "top20": [
+        "httpx/_urls.py",
+        "httpx/_client.py",
+        "httpx/_status_codes.py",
+        "httpx/_api.py",
+        "httpx/_exceptions.py",
+        "httpx/_utils.py",
+        "httpx/_models.py",
+        "httpx/_content.py",
+        "httpx/_auth.py",
+        "httpx/_main.py",
+        "httpx/__version__.py",
+        "httpx/_multipart.py",
+        "httpx/_types.py",
+        "httpx/__init__.py",
+        "httpx/_config.py",
+        "httpx/_decoders.py",
+        "httpx/_transports/base.py",
+        "httpx/_transports/default.py",
+        "httpx/_transports/asgi.py",
+        "httpx/_transports/wsgi.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1554.52,
+        "index_embed": 528.1,
+        "embed_query": 16.51,
+        "score": 0.36,
+        "query_total": 16.87
+      }
+    },
+    {
+      "key": "pallets/click#1885",
+      "gold": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/parser.py",
+        "src/click/types.py"
+      ],
+      "top20": [
+        "src/click/decorators.py",
+        "src/click/core.py",
+        "src/click/testing.py",
+        "src/click/types.py",
+        "src/click/_winconsole.py",
+        "src/click/_compat.py",
+        "src/click/shell_completion.py",
+        "src/click/exceptions.py",
+        "src/click/__init__.py",
+        "src/click/utils.py",
+        "src/click/parser.py",
+        "src/click/_unicodefun.py",
+        "src/click/_termui_impl.py",
+        "src/click/globals.py",
+        "src/click/termui.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 17,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 0.75,
+        "mrr": 0.5,
+        "ndcg@10": 0.5319460297682747
+      },
+      "timings_ms": {
+        "load_chunks": 1222.72,
+        "index_embed": 552.88,
+        "embed_query": 22.09,
+        "score": 0.43,
+        "query_total": 22.52
+      }
+    },
+    {
+      "key": "pallets/click#1959",
+      "gold": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "top20": [
+        "src/click/decorators.py",
+        "src/click/core.py",
+        "src/click/parser.py",
+        "src/click/types.py",
+        "src/click/termui.py",
+        "src/click/shell_completion.py",
+        "src/click/utils.py",
+        "src/click/exceptions.py",
+        "src/click/globals.py",
+        "src/click/testing.py",
+        "src/click/__init__.py",
+        "src/click/formatting.py",
+        "src/click/_compat.py",
+        "src/click/_winconsole.py",
+        "src/click/_termui_impl.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 898.62,
+        "index_embed": 133.49,
+        "embed_query": 14.68,
+        "score": 0.33,
+        "query_total": 15.01
+      }
+    },
+    {
+      "key": "pallets/click#1961",
+      "gold": [
+        "src/click/types.py"
+      ],
+      "top20": [
+        "src/click/types.py",
+        "src/click/utils.py",
+        "src/click/core.py",
+        "src/click/shell_completion.py",
+        "src/click/_winconsole.py",
+        "src/click/termui.py",
+        "src/click/_compat.py",
+        "src/click/testing.py",
+        "src/click/decorators.py",
+        "src/click/exceptions.py",
+        "src/click/_termui_impl.py",
+        "src/click/globals.py",
+        "src/click/parser.py",
+        "src/click/__init__.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 226.09,
+        "index_embed": 31.16,
+        "embed_query": 13.58,
+        "score": 0.37,
+        "query_total": 13.94
+      }
+    },
+    {
+      "key": "pallets/click#1985",
+      "gold": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "top20": [
+        "src/click/decorators.py",
+        "src/click/core.py",
+        "src/click/parser.py",
+        "src/click/exceptions.py",
+        "src/click/types.py",
+        "src/click/shell_completion.py",
+        "src/click/__init__.py",
+        "src/click/utils.py",
+        "src/click/termui.py",
+        "src/click/globals.py",
+        "src/click/testing.py",
+        "src/click/formatting.py",
+        "src/click/_termui_impl.py",
+        "src/click/_compat.py",
+        "src/click/_winconsole.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 217.05,
+        "index_embed": 28.08,
+        "embed_query": 13.06,
+        "score": 0.34,
+        "query_total": 13.4
+      }
+    },
+    {
+      "key": "pallets/click#1992",
+      "gold": [
+        "src/click/core.py",
+        "src/click/parser.py"
+      ],
+      "top20": [
+        "src/click/core.py",
+        "src/click/termui.py",
+        "src/click/parser.py",
+        "src/click/decorators.py",
+        "src/click/shell_completion.py",
+        "src/click/exceptions.py",
+        "src/click/types.py",
+        "src/click/globals.py",
+        "src/click/_compat.py",
+        "src/click/utils.py",
+        "src/click/testing.py",
+        "src/click/__init__.py",
+        "src/click/_termui_impl.py",
+        "src/click/_winconsole.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 0.9197207891481876
+      },
+      "timings_ms": {
+        "load_chunks": 1141.58,
+        "index_embed": 591.73,
+        "embed_query": 11.87,
+        "score": 0.36,
+        "query_total": 12.23
+      }
+    },
+    {
+      "key": "pallets/click#2124",
+      "gold": [
+        "src/click/core.py"
+      ],
+      "top20": [
+        "src/click/core.py",
+        "src/click/testing.py",
+        "src/click/parser.py",
+        "src/click/exceptions.py",
+        "src/click/decorators.py",
+        "src/click/types.py",
+        "src/click/globals.py",
+        "src/click/utils.py",
+        "src/click/__init__.py",
+        "src/click/shell_completion.py",
+        "src/click/termui.py",
+        "src/click/_winconsole.py",
+        "src/click/_compat.py",
+        "src/click/_termui_impl.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 361.77,
+        "index_embed": 40.1,
+        "embed_query": 18.16,
+        "score": 0.34,
+        "query_total": 18.5
+      }
+    },
+    {
+      "key": "pallets/click#2149",
+      "gold": [
+        "src/click/core.py"
+      ],
+      "top20": [
+        "src/click/decorators.py",
+        "src/click/core.py",
+        "src/click/types.py",
+        "src/click/shell_completion.py",
+        "src/click/utils.py",
+        "src/click/formatting.py",
+        "src/click/exceptions.py",
+        "src/click/parser.py",
+        "src/click/testing.py",
+        "src/click/termui.py",
+        "src/click/_termui_impl.py",
+        "src/click/globals.py",
+        "src/click/_compat.py",
+        "src/click/_winconsole.py",
+        "src/click/__init__.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 216.21,
+        "index_embed": 24.46,
+        "embed_query": 19.07,
+        "score": 0.35,
+        "query_total": 19.41
+      }
+    },
+    {
+      "key": "pallets/click#2164",
+      "gold": [
+        "src/click/core.py",
+        "src/click/parser.py"
+      ],
+      "top20": [
+        "src/click/core.py",
+        "src/click/testing.py",
+        "src/click/parser.py",
+        "src/click/decorators.py",
+        "src/click/types.py",
+        "src/click/exceptions.py",
+        "src/click/shell_completion.py",
+        "src/click/__init__.py",
+        "src/click/globals.py",
+        "src/click/utils.py",
+        "src/click/termui.py",
+        "src/click/_termui_impl.py",
+        "src/click/formatting.py",
+        "src/click/_compat.py",
+        "src/click/_winconsole.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 0.9197207891481876
+      },
+      "timings_ms": {
+        "load_chunks": 64.99,
+        "index_embed": 0.46,
+        "embed_query": 18.44,
+        "score": 0.62,
+        "query_total": 19.06
+      }
+    },
+    {
+      "key": "pallets/click#2168",
+      "gold": [
+        "src/click/types.py"
+      ],
+      "top20": [
+        "src/click/types.py",
+        "src/click/exceptions.py",
+        "src/click/core.py",
+        "src/click/shell_completion.py",
+        "src/click/testing.py",
+        "src/click/decorators.py",
+        "src/click/parser.py",
+        "src/click/utils.py",
+        "src/click/termui.py",
+        "src/click/globals.py",
+        "src/click/_winconsole.py",
+        "src/click/_termui_impl.py",
+        "src/click/_compat.py",
+        "src/click/formatting.py",
+        "src/click/__init__.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 151.43,
+        "index_embed": 25.16,
+        "embed_query": 18.77,
+        "score": 0.34,
+        "query_total": 19.11
+      }
+    },
+    {
+      "key": "pallets/click#2522",
+      "gold": [
+        "src/click/testing.py"
+      ],
+      "top20": [
+        "src/click/testing.py",
+        "src/click/core.py",
+        "src/click/exceptions.py",
+        "src/click/shell_completion.py",
+        "src/click/termui.py",
+        "src/click/parser.py",
+        "src/click/decorators.py",
+        "src/click/_termui_impl.py",
+        "src/click/__init__.py",
+        "src/click/_compat.py",
+        "src/click/utils.py",
+        "src/click/types.py",
+        "src/click/formatting.py",
+        "src/click/_winconsole.py",
+        "src/click/globals.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 920.1,
+        "index_embed": 244.04,
+        "embed_query": 16.02,
+        "score": 0.36,
+        "query_total": 16.38
+      }
+    },
+    {
+      "key": "pallets/click#2590",
+      "gold": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/shell_completion.py",
+        "src/click/testing.py"
+      ],
+      "top20": [
+        "src/click/core.py",
+        "src/click/decorators.py",
+        "src/click/__init__.py",
+        "src/click/parser.py",
+        "src/click/testing.py",
+        "src/click/utils.py",
+        "src/click/shell_completion.py",
+        "src/click/termui.py",
+        "src/click/types.py",
+        "src/click/_winconsole.py",
+        "src/click/_termui_impl.py",
+        "src/click/_compat.py",
+        "src/click/globals.py",
+        "src/click/formatting.py",
+        "src/click/exceptions.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.25,
+        "hit@5": 1.0,
+        "recall@5": 0.75,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 0.8667163765466583
+      },
+      "timings_ms": {
+        "load_chunks": 868.17,
+        "index_embed": 254.74,
+        "embed_query": 18.44,
+        "score": 0.35,
+        "query_total": 18.79
+      }
+    },
+    {
+      "key": "pallets/click#2598",
+      "gold": [
+        "src/click/__init__.py"
+      ],
+      "top20": [
+        "src/click/decorators.py",
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/types.py",
+        "src/click/exceptions.py",
+        "src/click/parser.py",
+        "src/click/globals.py",
+        "src/click/utils.py",
+        "src/click/testing.py",
+        "src/click/_compat.py",
+        "src/click/termui.py",
+        "src/click/_termui_impl.py",
+        "src/click/_winconsole.py",
+        "src/click/shell_completion.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 867.96,
+        "index_embed": 84.55,
+        "embed_query": 20.43,
+        "score": 0.66,
+        "query_total": 21.09
+      }
+    },
+    {
+      "key": "pallets/click#2621",
+      "gold": [
+        "src/click/types.py"
+      ],
+      "top20": [
+        "src/click/types.py",
+        "src/click/exceptions.py",
+        "src/click/parser.py",
+        "src/click/core.py",
+        "src/click/shell_completion.py",
+        "src/click/decorators.py",
+        "src/click/__init__.py",
+        "src/click/utils.py",
+        "src/click/termui.py",
+        "src/click/_compat.py",
+        "src/click/testing.py",
+        "src/click/_termui_impl.py",
+        "src/click/formatting.py",
+        "src/click/globals.py",
+        "src/click/_winconsole.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 354.15,
+        "index_embed": 40.58,
+        "embed_query": 17.82,
+        "score": 0.53,
+        "query_total": 18.34
+      }
+    },
+    {
+      "key": "pallets/click#2626",
+      "gold": [
+        "src/click/termui.py"
+      ],
+      "top20": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py",
+        "src/click/core.py",
+        "src/click/types.py",
+        "src/click/shell_completion.py",
+        "src/click/decorators.py",
+        "src/click/testing.py",
+        "src/click/parser.py",
+        "src/click/exceptions.py",
+        "src/click/globals.py",
+        "src/click/utils.py",
+        "src/click/_winconsole.py",
+        "src/click/__init__.py",
+        "src/click/_compat.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 694.52,
+        "index_embed": 55.22,
+        "embed_query": 17.8,
+        "score": 0.59,
+        "query_total": 18.39
+      }
+    },
+    {
+      "key": "pallets/click#2644",
+      "gold": [
+        "src/click/core.py",
+        "src/click/shell_completion.py"
+      ],
+      "top20": [
+        "src/click/types.py",
+        "src/click/shell_completion.py",
+        "src/click/core.py",
+        "src/click/exceptions.py",
+        "src/click/utils.py",
+        "src/click/parser.py",
+        "src/click/_compat.py",
+        "src/click/decorators.py",
+        "src/click/__init__.py",
+        "src/click/testing.py",
+        "src/click/_termui_impl.py",
+        "src/click/termui.py",
+        "src/click/globals.py",
+        "src/click/_textwrap.py",
+        "src/click/_winconsole.py",
+        "src/click/formatting.py"
+      ],
+      "n_ranked": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6934264036172708
+      },
+      "timings_ms": {
+        "load_chunks": 254.34,
+        "index_embed": 0.48,
+        "embed_query": 15.87,
+        "score": 0.36,
+        "query_total": 16.23
+      }
+    },
+    {
+      "key": "pallets/click#2761",
+      "gold": [
+        "src/click/testing.py"
+      ],
+      "top20": [
+        "src/click/testing.py",
+        "src/click/_compat.py",
+        "src/click/exceptions.py",
+        "src/click/utils.py",
+        "src/click/core.py",
+        "src/click/_termui_impl.py",
+        "src/click/decorators.py",
+        "src/click/types.py",
+        "src/click/shell_completion.py",
+        "src/click/_winconsole.py",
+        "src/click/__init__.py",
+        "src/click/termui.py",
+        "src/click/parser.py",
+        "src/click/_utils.py",
+        "src/click/globals.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 17,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1121.13,
+        "index_embed": 474.84,
+        "embed_query": 13.93,
+        "score": 0.38,
+        "query_total": 14.31
+      }
+    },
+    {
+      "key": "pallets/click#2790",
+      "gold": [
+        "src/click/exceptions.py"
+      ],
+      "top20": [
+        "src/click/testing.py",
+        "src/click/core.py",
+        "src/click/parser.py",
+        "src/click/exceptions.py",
+        "src/click/shell_completion.py",
+        "src/click/decorators.py",
+        "src/click/types.py",
+        "src/click/utils.py",
+        "src/click/termui.py",
+        "src/click/_termui_impl.py",
+        "src/click/__init__.py",
+        "src/click/_utils.py",
+        "src/click/globals.py",
+        "src/click/_winconsole.py",
+        "src/click/_compat.py",
+        "src/click/formatting.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 17,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.25,
+        "ndcg@10": 0.43067655807339306
+      },
+      "timings_ms": {
+        "load_chunks": 624.15,
+        "index_embed": 61.63,
+        "embed_query": 21.25,
+        "score": 0.36,
+        "query_total": 21.61
+      }
+    },
+    {
+      "key": "pallets/click#2809",
+      "gold": [
+        "src/click/termui.py"
+      ],
+      "top20": [
+        "src/click/decorators.py",
+        "src/click/termui.py",
+        "src/click/exceptions.py",
+        "src/click/types.py",
+        "src/click/core.py",
+        "src/click/testing.py",
+        "src/click/parser.py",
+        "src/click/__init__.py",
+        "src/click/_termui_impl.py",
+        "src/click/_utils.py",
+        "src/click/formatting.py",
+        "src/click/shell_completion.py",
+        "src/click/utils.py",
+        "src/click/_compat.py",
+        "src/click/_winconsole.py",
+        "src/click/globals.py",
+        "src/click/_textwrap.py"
+      ],
+      "n_ranked": 17,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 276.42,
+        "index_embed": 35.51,
+        "embed_query": 16.82,
+        "score": 0.38,
+        "query_total": 17.2
+      }
+    },
+    {
+      "key": "pallets/flask#3898",
+      "gold": [
+        "src/flask/ctx.py"
+      ],
+      "top20": [
+        "src/flask/testing.py",
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "src/flask/cli.py",
+        "src/flask/globals.py",
+        "src/flask/wrappers.py",
+        "src/flask/json/__init__.py",
+        "src/flask/config.py",
+        "src/flask/helpers.py",
+        "src/flask/templating.py",
+        "src/flask/scaffold.py",
+        "src/flask/blueprints.py",
+        "src/flask/sessions.py",
+        "src/flask/debughelpers.py",
+        "src/flask/__init__.py",
+        "src/flask/views.py",
+        "src/flask/__main__.py",
+        "src/flask/logging.py",
+        "src/flask/json/tag.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg@10": 0.5
+      },
+      "timings_ms": {
+        "load_chunks": 1384.14,
+        "index_embed": 667.23,
+        "embed_query": 18.39,
+        "score": 0.28,
+        "query_total": 18.67
+      }
+    },
+    {
+      "key": "pallets/flask#4053",
+      "gold": [
+        "src/flask/ctx.py"
+      ],
+      "top20": [
+        "src/flask/globals.py",
+        "src/flask/sessions.py",
+        "src/flask/testing.py",
+        "src/flask/ctx.py",
+        "src/flask/config.py",
+        "src/flask/templating.py",
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/helpers.py",
+        "src/flask/scaffold.py",
+        "src/flask/logging.py",
+        "src/flask/__init__.py",
+        "src/flask/wrappers.py",
+        "src/flask/debughelpers.py",
+        "src/flask/views.py",
+        "src/flask/json/__init__.py",
+        "src/flask/__main__.py",
+        "src/flask/blueprints.py",
+        "src/flask/json/tag.py",
+        "src/flask/signals.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.25,
+        "ndcg@10": 0.43067655807339306
+      },
+      "timings_ms": {
+        "load_chunks": 1123.76,
+        "index_embed": 137.12,
+        "embed_query": 14.43,
+        "score": 0.28,
+        "query_total": 14.71
+      }
+    },
+    {
+      "key": "pallets/flask#4188",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/app.py",
+        "src/flask/templating.py",
+        "src/flask/testing.py",
+        "src/flask/wrappers.py",
+        "src/flask/cli.py",
+        "src/flask/blueprints.py",
+        "src/flask/debughelpers.py",
+        "src/flask/json/__init__.py",
+        "src/flask/scaffold.py",
+        "src/flask/helpers.py",
+        "src/flask/config.py",
+        "src/flask/signals.py",
+        "src/flask/__init__.py",
+        "src/flask/ctx.py",
+        "src/flask/views.py",
+        "src/flask/logging.py",
+        "src/flask/globals.py",
+        "src/flask/__main__.py",
+        "src/flask/sessions.py",
+        "src/flask/json/tag.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.2,
+        "ndcg@10": 0.38685280723454163
+      },
+      "timings_ms": {
+        "load_chunks": 432.46,
+        "index_embed": 34.74,
+        "embed_query": 12.45,
+        "score": 0.28,
+        "query_total": 12.73
+      }
+    },
+    {
+      "key": "pallets/flask#4419",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/cli.py",
+        "src/flask/app.py",
+        "src/flask/scaffold.py",
+        "src/flask/json/__init__.py",
+        "src/flask/testing.py",
+        "src/flask/debughelpers.py",
+        "src/flask/helpers.py",
+        "src/flask/config.py",
+        "src/flask/templating.py",
+        "src/flask/globals.py",
+        "src/flask/__main__.py",
+        "src/flask/ctx.py",
+        "src/flask/blueprints.py",
+        "src/flask/signals.py",
+        "src/flask/wrappers.py",
+        "src/flask/logging.py",
+        "src/flask/sessions.py",
+        "src/flask/__init__.py",
+        "src/flask/views.py",
+        "src/flask/json/tag.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 122.47,
+        "index_embed": 26.08,
+        "embed_query": 21.19,
+        "score": 0.27,
+        "query_total": 21.46
+      }
+    },
+    {
+      "key": "pallets/flask#4453",
+      "gold": [
+        "src/flask/app.py"
+      ],
+      "top20": [
+        "src/flask/sessions.py",
+        "src/flask/globals.py",
+        "src/flask/testing.py",
+        "src/flask/json/tag.py",
+        "src/flask/ctx.py",
+        "src/flask/logging.py",
+        "src/flask/templating.py",
+        "src/flask/helpers.py",
+        "src/flask/cli.py",
+        "src/flask/wrappers.py",
+        "src/flask/app.py",
+        "src/flask/views.py",
+        "src/flask/config.py",
+        "src/flask/scaffold.py",
+        "src/flask/debughelpers.py",
+        "src/flask/blueprints.py",
+        "src/flask/typing.py",
+        "src/flask/json/__init__.py",
+        "src/flask/__init__.py",
+        "src/flask/__main__.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.09090909090909091,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 133.09,
+        "index_embed": 27.01,
+        "embed_query": 17.91,
+        "score": 0.29,
+        "query_total": 18.2
+      }
+    },
+    {
+      "key": "pallets/flask#4460",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/ctx.py",
+        "src/flask/app.py",
+        "src/flask/globals.py",
+        "src/flask/cli.py",
+        "src/flask/testing.py",
+        "src/flask/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/blueprints.py",
+        "src/flask/sessions.py",
+        "src/flask/__init__.py",
+        "src/flask/helpers.py",
+        "src/flask/views.py",
+        "src/flask/debughelpers.py",
+        "src/flask/config.py",
+        "src/flask/logging.py",
+        "src/flask/json/__init__.py",
+        "src/flask/wrappers.py",
+        "src/flask/json/tag.py",
+        "src/flask/__main__.py",
+        "src/flask/signals.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.25,
+        "ndcg@10": 0.43067655807339306
+      },
+      "timings_ms": {
+        "load_chunks": 137.93,
+        "index_embed": 26.49,
+        "embed_query": 17.29,
+        "score": 0.27,
+        "query_total": 17.56
+      }
+    },
+    {
+      "key": "pallets/flask#4474",
+      "gold": [
+        "src/flask/ctx.py",
+        "src/flask/testing.py"
+      ],
+      "top20": [
+        "src/flask/ctx.py",
+        "src/flask/app.py",
+        "src/flask/globals.py",
+        "src/flask/testing.py",
+        "src/flask/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/config.py",
+        "src/flask/cli.py",
+        "src/flask/sessions.py",
+        "src/flask/blueprints.py",
+        "src/flask/json/__init__.py",
+        "src/flask/signals.py",
+        "src/flask/helpers.py",
+        "src/flask/__init__.py",
+        "src/flask/debughelpers.py",
+        "src/flask/wrappers.py",
+        "src/flask/logging.py",
+        "src/flask/views.py",
+        "src/flask/json/tag.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 0.8772153153380493
+      },
+      "timings_ms": {
+        "load_chunks": 526.98,
+        "index_embed": 78.22,
+        "embed_query": 14.04,
+        "score": 0.28,
+        "query_total": 14.32
+      }
+    },
+    {
+      "key": "pallets/flask#4485",
+      "gold": [
+        "src/flask/sessions.py"
+      ],
+      "top20": [
+        "src/flask/sessions.py",
+        "src/flask/testing.py",
+        "src/flask/globals.py",
+        "src/flask/ctx.py",
+        "src/flask/app.py",
+        "src/flask/json/tag.py",
+        "src/flask/helpers.py",
+        "src/flask/wrappers.py",
+        "src/flask/debughelpers.py",
+        "src/flask/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/cli.py",
+        "src/flask/views.py",
+        "src/flask/json/__init__.py",
+        "src/flask/config.py",
+        "src/flask/__init__.py",
+        "src/flask/logging.py",
+        "src/flask/blueprints.py",
+        "src/flask/typing.py",
+        "src/flask/__main__.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 129.76,
+        "index_embed": 0.32,
+        "embed_query": 14.92,
+        "score": 0.28,
+        "query_total": 15.2
+      }
+    },
+    {
+      "key": "pallets/flask#4559",
+      "gold": [
+        "src/flask/scaffold.py"
+      ],
+      "top20": [
+        "src/flask/scaffold.py",
+        "src/flask/app.py",
+        "src/flask/debughelpers.py",
+        "src/flask/blueprints.py",
+        "src/flask/cli.py",
+        "src/flask/testing.py",
+        "src/flask/globals.py",
+        "src/flask/logging.py",
+        "src/flask/ctx.py",
+        "src/flask/wrappers.py",
+        "src/flask/sessions.py",
+        "src/flask/helpers.py",
+        "src/flask/templating.py",
+        "src/flask/__init__.py",
+        "src/flask/views.py",
+        "src/flask/signals.py",
+        "src/flask/config.py",
+        "src/flask/json/__init__.py",
+        "src/flask/__main__.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 715.6,
+        "index_embed": 82.58,
+        "embed_query": 13.75,
+        "score": 0.27,
+        "query_total": 14.01
+      }
+    },
+    {
+      "key": "pallets/flask#4605",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py"
+      ],
+      "top20": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/scaffold.py",
+        "src/flask/ctx.py",
+        "src/flask/helpers.py",
+        "src/flask/templating.py",
+        "src/flask/testing.py",
+        "src/flask/cli.py",
+        "src/flask/debughelpers.py",
+        "src/flask/json/__init__.py",
+        "src/flask/views.py",
+        "src/flask/config.py",
+        "src/flask/sessions.py",
+        "src/flask/signals.py",
+        "src/flask/__init__.py",
+        "src/flask/globals.py",
+        "src/flask/json/tag.py",
+        "src/flask/wrappers.py",
+        "src/flask/logging.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1196.36,
+        "index_embed": 415.29,
+        "embed_query": 21.67,
+        "score": 0.3,
+        "query_total": 21.97
+      }
+    },
+    {
+      "key": "pallets/flask#4714",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/helpers.py"
+      ],
+      "top20": [
+        "src/flask/app.py",
+        "src/flask/helpers.py",
+        "src/flask/cli.py",
+        "src/flask/config.py",
+        "src/flask/testing.py",
+        "src/flask/templating.py",
+        "src/flask/ctx.py",
+        "src/flask/json/__init__.py",
+        "src/flask/scaffold.py",
+        "src/flask/debughelpers.py",
+        "src/flask/blueprints.py",
+        "src/flask/__init__.py",
+        "src/flask/globals.py",
+        "src/flask/logging.py",
+        "src/flask/wrappers.py",
+        "src/flask/json/provider.py",
+        "src/flask/__main__.py",
+        "src/flask/sessions.py",
+        "src/flask/views.py",
+        "src/flask/json/tag.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.3333333333333333,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1336.94,
+        "index_embed": 277.22,
+        "embed_query": 13.11,
+        "score": 0.29,
+        "query_total": 13.4
+      }
+    },
+    {
+      "key": "pallets/flask#4715",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/cli.py",
+        "src/flask/debughelpers.py",
+        "src/flask/app.py",
+        "src/flask/wrappers.py",
+        "src/flask/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/blueprints.py",
+        "src/flask/config.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "src/flask/json/__init__.py",
+        "src/flask/testing.py",
+        "src/flask/__init__.py",
+        "src/flask/helpers.py",
+        "src/flask/globals.py",
+        "src/flask/logging.py",
+        "src/flask/views.py",
+        "src/flask/json/provider.py",
+        "src/flask/signals.py",
+        "src/flask/__main__.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 0.9197207891481876
+      },
+      "timings_ms": {
+        "load_chunks": 230.63,
+        "index_embed": 35.63,
+        "embed_query": 12.55,
+        "score": 0.29,
+        "query_total": 12.83
+      }
+    },
+    {
+      "key": "pallets/flask#4716",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/helpers.py",
+        "src/flask/scaffold.py",
+        "src/flask/sessions.py"
+      ],
+      "top20": [
+        "src/flask/sessions.py",
+        "src/flask/scaffold.py",
+        "src/flask/config.py",
+        "src/flask/app.py",
+        "src/flask/wrappers.py",
+        "src/flask/helpers.py",
+        "src/flask/testing.py",
+        "src/flask/ctx.py",
+        "src/flask/json/tag.py",
+        "src/flask/cli.py",
+        "src/flask/blueprints.py",
+        "src/flask/globals.py",
+        "src/flask/templating.py",
+        "src/flask/__init__.py",
+        "src/flask/json/provider.py",
+        "src/flask/json/__init__.py",
+        "src/flask/debughelpers.py",
+        "src/flask/views.py",
+        "src/flask/logging.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.25,
+        "hit@5": 1.0,
+        "recall@5": 0.75,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 0.9438661545147247
+      },
+      "timings_ms": {
+        "load_chunks": 285.82,
+        "index_embed": 37.15,
+        "embed_query": 13.04,
+        "score": 0.35,
+        "query_total": 13.38
+      }
+    },
+    {
+      "key": "pallets/flask#4831",
+      "gold": [
+        "src/flask/app.py"
+      ],
+      "top20": [
+        "src/flask/app.py",
+        "src/flask/json/__init__.py",
+        "src/flask/templating.py",
+        "src/flask/helpers.py",
+        "src/flask/debughelpers.py",
+        "src/flask/json/tag.py",
+        "src/flask/config.py",
+        "src/flask/globals.py",
+        "src/flask/cli.py",
+        "src/flask/wrappers.py",
+        "src/flask/scaffold.py",
+        "src/flask/blueprints.py",
+        "src/flask/ctx.py",
+        "src/flask/json/provider.py",
+        "src/flask/logging.py",
+        "src/flask/__init__.py",
+        "src/flask/testing.py",
+        "src/flask/views.py",
+        "src/flask/typing.py",
+        "src/flask/sessions.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 711.92,
+        "index_embed": 75.49,
+        "embed_query": 16.66,
+        "score": 0.39,
+        "query_total": 17.05
+      }
+    },
+    {
+      "key": "pallets/flask#4834",
+      "gold": [
+        "src/flask/blueprints.py"
+      ],
+      "top20": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/wrappers.py",
+        "src/flask/testing.py",
+        "src/flask/scaffold.py",
+        "src/flask/debughelpers.py",
+        "src/flask/helpers.py",
+        "src/flask/templating.py",
+        "src/flask/__init__.py",
+        "src/flask/cli.py",
+        "src/flask/config.py",
+        "src/flask/sessions.py",
+        "src/flask/globals.py",
+        "src/flask/ctx.py",
+        "src/flask/views.py",
+        "src/flask/json/provider.py",
+        "src/flask/json/__init__.py",
+        "src/flask/json/tag.py",
+        "src/flask/logging.py",
+        "src/flask/__main__.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 599.36,
+        "index_embed": 53.78,
+        "embed_query": 16.91,
+        "score": 0.46,
+        "query_total": 17.38
+      }
+    },
+    {
+      "key": "pallets/flask#4989",
+      "gold": [
+        "src/flask/config.py"
+      ],
+      "top20": [
+        "src/flask/config.py",
+        "src/flask/json/__init__.py",
+        "src/flask/cli.py",
+        "src/flask/json/provider.py",
+        "src/flask/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/debughelpers.py",
+        "src/flask/helpers.py",
+        "src/flask/app.py",
+        "src/flask/testing.py",
+        "src/flask/__main__.py",
+        "src/flask/globals.py",
+        "src/flask/ctx.py",
+        "src/flask/wrappers.py",
+        "src/flask/blueprints.py",
+        "src/flask/__init__.py",
+        "src/flask/sessions.py",
+        "src/flask/logging.py",
+        "src/flask/json/tag.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 729.76,
+        "index_embed": 206.06,
+        "embed_query": 18.1,
+        "score": 0.39,
+        "query_total": 18.48
+      }
+    },
+    {
+      "key": "pallets/flask#4993",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/helpers.py",
+        "src/flask/scaffold.py"
+      ],
+      "top20": [
+        "src/flask/helpers.py",
+        "src/flask/app.py",
+        "src/flask/scaffold.py",
+        "src/flask/blueprints.py",
+        "src/flask/sessions.py",
+        "src/flask/ctx.py",
+        "src/flask/templating.py",
+        "src/flask/testing.py",
+        "src/flask/cli.py",
+        "src/flask/views.py",
+        "src/flask/debughelpers.py",
+        "src/flask/json/tag.py",
+        "src/flask/json/__init__.py",
+        "src/flask/config.py",
+        "src/flask/wrappers.py",
+        "src/flask/logging.py",
+        "src/flask/__init__.py",
+        "src/flask/json/provider.py",
+        "src/flask/globals.py",
+        "src/flask/typing.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.3333333333333333,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 300.79,
+        "index_embed": 27.72,
+        "embed_query": 15.13,
+        "score": 0.83,
+        "query_total": 15.96
+      }
+    },
+    {
+      "key": "pallets/flask#5004",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/testing.py",
+        "src/flask/blueprints.py",
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/scaffold.py",
+        "src/flask/sessions.py",
+        "src/flask/helpers.py",
+        "src/flask/wrappers.py",
+        "src/flask/debughelpers.py",
+        "src/flask/config.py",
+        "src/flask/__init__.py",
+        "src/flask/templating.py",
+        "src/flask/ctx.py",
+        "src/flask/logging.py",
+        "src/flask/globals.py",
+        "src/flask/views.py",
+        "src/flask/json/provider.py",
+        "src/flask/json/tag.py",
+        "src/flask/json/__init__.py",
+        "src/flask/__main__.py"
+      ],
+      "n_ranked": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.25,
+        "ndcg@10": 0.43067655807339306
+      },
+      "timings_ms": {
+        "load_chunks": 810.47,
+        "index_embed": 62.53,
+        "embed_query": 13.26,
+        "score": 0.28,
+        "query_total": 13.53
+      }
+    }
+  ]
+}

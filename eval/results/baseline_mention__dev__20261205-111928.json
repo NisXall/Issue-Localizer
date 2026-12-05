@@ -1,0 +1,173 @@
+{
+  "config": {
+    "name": "baseline_mention",
+    "method": "mention"
+  },
+  "split": "dev",
+  "git": {
+    "commit": "160f717caa0b6fed6688b03a82cf8c9d0ffb8b6a",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "torch": "2.11.0+cu128",
+    "sentence_transformers": "6.3.0"
+  },
+  "n_issues": 5,
+  "n_skipped_unverified": 2,
+  "skipped": [
+    "encode/httpx#859",
+    "encode/httpx#1387"
+  ],
+  "metrics": {
+    "hit@1": 0.4,
+    "recall@1": 0.3,
+    "hit@5": 0.4,
+    "recall@5": 0.3,
+    "hit@10": 0.4,
+    "recall@10": 0.3,
+    "mrr": 0.4,
+    "ndcg@10": 0.3226294385530917,
+    "n": 5
+  },
+  "ci95": {
+    "hit@10": [
+      0.4,
+      0.0,
+      0.8
+    ],
+    "mrr": [
+      0.4,
+      0.0,
+      0.8
+    ]
+  },
+  "latency": {
+    "median_ms": 6.514899985631928,
+    "p95_ms": 7.761619996745139
+  },
+  "issues": [
+    {
+      "key": "encode/httpx#790",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1382.98,
+        "score": 6.95,
+        "query_total": 6.95
+      }
+    },
+    {
+      "key": "encode/httpx#802",
+      "gold": [
+        "httpx/_auth.py",
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 2065.56,
+        "score": 7.96,
+        "query_total": 7.96
+      }
+    },
+    {
+      "key": "encode/httpx#824",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 529.44,
+        "score": 6.06,
+        "query_total": 6.06
+      }
+    },
+    {
+      "key": "encode/httpx#862",
+      "gold": [
+        "httpx/_content_streams.py"
+      ],
+      "top20": [
+        "httpx/_content_streams.py"
+      ],
+      "n_ranked": 1,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 414.92,
+        "score": 4.42,
+        "query_total": 4.42
+      }
+    },
+    {
+      "key": "encode/httpx#1043",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_types.py"
+      ],
+      "top20": [
+        "httpx/_client.py"
+      ],
+      "n_ranked": 1,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "ndcg@10": 0.6131471927654584
+      },
+      "timings_ms": {
+        "load_chunks": 1302.47,
+        "score": 6.51,
+        "query_total": 6.51
+      }
+    }
+  ]
+}

@@ -73,3 +73,19 @@ def test_paired_bootstrap_no_difference():
     a = [1, 0, 1, 0, 1, 0, 1, 0]
     diff, lo, hi = paired_bootstrap(a, a, n_boot=1000, seed=1)
     assert diff == 0.0 and lo == 0.0 and hi == 0.0
+
+def test_chance_single_gold_matches_k_over_n():
+    ch = chance_metrics(20, 1)
+    assert ch["hit@1"] == pytest.approx(1 / 20)
+    assert ch["hit@5"] == pytest.approx(5 / 20)
+    assert ch["hit@10"] == pytest.approx(10 / 20)
+
+
+def test_chance_mrr_known_values():
+    assert chance_metrics(2, 1)["mrr"] == pytest.approx(0.75)       # ranks 1,2 equally likely
+    assert chance_metrics(1, 1)["mrr"] == pytest.approx(1.0)
+
+
+def test_chance_more_gold_is_easier():
+    assert chance_metrics(20, 3)["hit@10"] > chance_metrics(20, 1)["hit@10"]
+    assert chance_metrics(5, 1)["hit@10"] == pytest.approx(1.0)       # k larger than file count

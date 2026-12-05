@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from eval.metrics import aggregate, bootstrap_ci, per_issue_metrics
+from eval.metrics import aggregate, bootstrap_ci, chance_metrics, per_issue_metrics
 from localizer.pipeline import Pipeline
 
 ROOT = Path(__file__).resolve().parent
@@ -96,18 +96,20 @@ def main():
     print(f"config={cfg_name} split={args.split} issues={len(records)} skipped(unverified)={len(skipped)}")
 
     pipe = Pipeline(cfg, PROJECT / "repos_cache", index_root=str(PROJECT / "indexes"))
-    per_issue, rows, latencies = [], [], []
+    per_issue, rows, latencies, chance_rows = [], [], [], []
     for i, r in enumerate(records, 1):
         out = pipe.run(r)
         ranked_files = [f for f, _ in out["ranked"]]
         m = per_issue_metrics(ranked_files, r["gold_files"])
         per_issue.append(m)
+        chance_rows.append(chance_metrics(out["n_files"], len(r["gold_files"])))
         latencies.append(out["timings"]["query_total"] * 1000)
         rows.append({
             "key": f"{r['repo']}#{r['issue_number']}",
             "gold": r["gold_files"],
             "top20": ranked_files[:20],
             "n_ranked": len(ranked_files),
+            "n_files_in_index": out["n_files"],
             "metrics": m,
             "timings_ms": {k: round(v * 1000, 2) for k, v in out["timings"].items()},
         })
@@ -115,13 +117,18 @@ def main():
             print(f"  {i}/{len(records)} done")
 
     agg = aggregate(per_issue)
-    ci = {k: bootstrap_ci([p[k] for p in per_issue]) for k in ("hit@10", "mrr")}
+    ci = {k: bootstrap_ci([p[k] for p in per_issue]) for k in ("hit@1", "hit@10", "mrr")}
+    chance = {k: float(np.mean([c[k] for c in chance_rows])) for k in chance_rows[0]}
     lat = {"median_ms": float(np.median(latencies)), "p95_ms": float(np.percentile(latencies, 95))}
 
-    print(f"\n{cfg_name} on {args.split} (n={agg['n']})")
-    print(f"  Hit@1 {agg['hit@1']:.3f}   Hit@5 {agg['hit@5']:.3f}   "
-          f"Hit@10 {agg['hit@10']:.3f}  95% CI [{ci['hit@10'][1]:.3f}, {ci['hit@10'][2]:.3f}]")
-    print(f"  Recall@10 {agg['recall@10']:.3f}   MRR {agg['mrr']:.3f}   nDCG@10 {agg['ndcg@10']:.3f}")
+    def fmt(k):
+        return f"{agg[k]:.3f} [{ci[k][1]:.3f}, {ci[k][2]:.3f}]"
+
+    print(f"\n{cfg_name} on {args.split} (n={agg['n']}), 95% bootstrap CIs in brackets")
+    print(f"  Hit@1 {fmt('hit@1')}   Hit@5 {agg['hit@5']:.3f}   Hit@10 {fmt('hit@10')}")
+    print(f"  MRR {fmt('mrr')}   Recall@10 {agg['recall@10']:.3f}   nDCG@10 {agg['ndcg@10']:.3f}")
+    print(f"  chance level (random ranking): Hit@1 {chance['hit@1']:.3f}   Hit@5 {chance['hit@5']:.3f}   "
+          f"Hit@10 {chance['hit@10']:.3f}   MRR {chance['mrr']:.3f}")
     print(f"  query latency: median {lat['median_ms']:.1f} ms, p95 {lat['p95_ms']:.1f} ms "
           f"(excludes corpus indexing)")
 
@@ -131,7 +138,7 @@ def main():
     path.write_text(json.dumps({
         "config": cfg, "split": args.split, "git": git_info(), "versions": versions(),
         "n_issues": agg["n"], "n_skipped_unverified": len(skipped), "skipped": skipped,
-        "metrics": agg, "ci95": ci, "latency": lat, "issues": rows,
+        "metrics": agg, "ci95": ci, "chance": chance, "latency": lat, "issues": rows,
     }, indent=2), encoding="utf-8")
     print(f"  saved -> {path}")
 

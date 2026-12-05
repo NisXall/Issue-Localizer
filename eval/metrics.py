@@ -9,7 +9,7 @@ Inputs are always:
 """
 
 import math
-
+from math import comb
 import numpy as np
 
 KS = (1, 5, 10)
@@ -104,3 +104,22 @@ def paired_bootstrap(a, b, n_boot=10000, alpha=0.05, seed=0):
     if a.shape != b.shape:
         raise ValueError("a and b must be aligned per issue")
     return bootstrap_ci(b - a, n_boot=n_boot, alpha=alpha, seed=seed)
+
+def chance_metrics(n_files, n_gold):
+    """
+    Expected metrics of a uniformly RANDOM ranking of n_files files when n_gold
+    of them are gold. This is the floor any real method must beat; with small
+    repositories it is surprisingly high at larger k.
+    """
+    n_gold = min(n_gold, n_files)
+    out = {}
+    for k in KS:
+        kk = min(k, n_files)
+        out[f"hit@{k}"] = 1.0 - comb(n_files - n_gold, kk) / comb(n_files, kk)
+        out[f"recall@{k}"] = kk / n_files
+    # P(first gold file is at rank r) = C(n - r, g - 1) / C(n, g)
+    out["mrr"] = sum(
+        (1.0 / r) * comb(n_files - r, n_gold - 1) / comb(n_files, n_gold)
+        for r in range(1, n_files - n_gold + 2)
+    )
+    return out
