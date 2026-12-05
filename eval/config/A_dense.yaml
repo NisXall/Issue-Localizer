@@ -1,0 +1,4 @@
+name: A_dense
+method: dense
+embedding_model: all-MiniLM-L6-v2
+aggregation: max          # chunk scores -> file score (max vs sum is tested on Day 3)
