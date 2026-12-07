@@ -3,7 +3,7 @@ import math
 import pytest
 
 from eval.metrics import (
-    aggregate, bootstrap_ci, hit_at_k, ndcg_at_k, paired_bootstrap,
+    aggregate, bootstrap_ci, chance_metrics, hit_at_k, ndcg_at_k, paired_bootstrap,
     per_issue_metrics, recall_at_k, reciprocal_rank,
 )
 
