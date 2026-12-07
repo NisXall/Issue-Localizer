@@ -1,0 +1,5 @@
+name: C_hybrid
+method: hybrid
+embedding_model: all-MiniLM-L6-v2
+rrf_k: 60
+aggregation: max

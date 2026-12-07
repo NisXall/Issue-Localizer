@@ -1,0 +1,3 @@
+name: B_bm25
+method: bm25
+aggregation: max
