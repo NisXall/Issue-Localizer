@@ -1,0 +1,1394 @@
+{
+  "config": {
+    "name": "baseline_mention",
+    "method": "mention"
+  },
+  "split": "dev",
+  "git": {
+    "commit": "aac03658da8a566cae230823557713b88c90f216",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "torch": "2.11.0+cu128",
+    "sentence_transformers": "6.3.0"
+  },
+  "n_issues": 52,
+  "n_skipped_unverified": 2,
+  "skipped": [
+    "encode/httpx#859",
+    "encode/httpx#1387"
+  ],
+  "metrics": {
+    "hit@1": 0.36538461538461536,
+    "recall@1": 0.3173076923076923,
+    "hit@5": 0.38461538461538464,
+    "recall@5": 0.34615384615384615,
+    "hit@10": 0.38461538461538464,
+    "recall@10": 0.34615384615384615,
+    "mrr": 0.375,
+    "ndcg@10": 0.3477599716275633,
+    "n": 52
+  },
+  "ci95": {
+    "hit@1": [
+      0.36538461538461536,
+      0.23076923076923078,
+      0.5
+    ],
+    "hit@10": [
+      0.38461538461538464,
+      0.25,
+      0.5192307692307693
+    ],
+    "mrr": [
+      0.375,
+      0.25,
+      0.5096153846153846
+    ]
+  },
+  "chance": {
+    "hit@1": 0.08150274562039267,
+    "recall@1": 0.05457303317597435,
+    "hit@5": 0.36518116882191654,
+    "recall@5": 0.27286516587987175,
+    "hit@10": 0.6462127138493534,
+    "recall@10": 0.5457303317597435,
+    "mrr": 0.23592639065922563
+  },
+  "latency": {
+    "median_ms": 5.556449992582202,
+    "p95_ms": 13.153930017142557
+  },
+  "issues": [
+    {
+      "key": "encode/httpx#790",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 15,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1274.92,
+        "score": 5.77,
+        "query_total": 5.77
+      }
+    },
+    {
+      "key": "encode/httpx#802",
+      "gold": [
+        "httpx/_auth.py",
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 25,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1913.01,
+        "score": 10.32,
+        "query_total": 10.32
+      }
+    },
+    {
+      "key": "encode/httpx#824",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 25,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 521.38,
+        "score": 6.5,
+        "query_total": 6.5
+      }
+    },
+    {
+      "key": "encode/httpx#862",
+      "gold": [
+        "httpx/_content_streams.py"
+      ],
+      "top20": [
+        "httpx/_content_streams.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 25,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 383.16,
+        "score": 5.77,
+        "query_total": 5.77
+      }
+    },
+    {
+      "key": "encode/httpx#1043",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_types.py"
+      ],
+      "top20": [
+        "httpx/_client.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "ndcg@10": 0.6131471927654584
+      },
+      "timings_ms": {
+        "load_chunks": 1209.08,
+        "score": 9.15,
+        "query_total": 9.15
+      }
+    },
+    {
+      "key": "encode/httpx#1093",
+      "gold": [
+        "httpx/_config.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 871.85,
+        "score": 0.87,
+        "query_total": 0.87
+      }
+    },
+    {
+      "key": "encode/httpx#1105",
+      "gold": [
+        "httpx/_utils.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 528.94,
+        "score": 4.79,
+        "query_total": 4.79
+      }
+    },
+    {
+      "key": "encode/httpx#1203",
+      "gold": [
+        "httpx/_models.py"
+      ],
+      "top20": [
+        "httpx/_models.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 854.17,
+        "score": 2.12,
+        "query_total": 2.12
+      }
+    },
+    {
+      "key": "encode/httpx#1303",
+      "gold": [
+        "httpx/__init__.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1234.49,
+        "score": 5.09,
+        "query_total": 5.09
+      }
+    },
+    {
+      "key": "encode/httpx#1311",
+      "gold": [
+        "httpx/_models.py"
+      ],
+      "top20": [
+        "httpx/_api.py",
+        "httpx/_client.py",
+        "httpx/_exceptions.py"
+      ],
+      "n_ranked": 3,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 739.45,
+        "score": 9.07,
+        "query_total": 9.07
+      }
+    },
+    {
+      "key": "encode/httpx#1317",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 545.38,
+        "score": 1.66,
+        "query_total": 1.66
+      }
+    },
+    {
+      "key": "encode/httpx#1395",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_config.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 275.15,
+        "score": 4.0,
+        "query_total": 4.0
+      }
+    },
+    {
+      "key": "encode/httpx#1502",
+      "gold": [
+        "httpx/_types.py"
+      ],
+      "top20": [
+        "httpx/_types.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 18,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 701.45,
+        "score": 3.31,
+        "query_total": 3.31
+      }
+    },
+    {
+      "key": "encode/httpx#1615",
+      "gold": [
+        "httpx/_client.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 20,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1495.87,
+        "score": 7.25,
+        "query_total": 7.25
+      }
+    },
+    {
+      "key": "encode/httpx#1686",
+      "gold": [
+        "httpx/_client.py",
+        "httpx/_compat.py",
+        "httpx/_config.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 20,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 780.71,
+        "score": 3.2,
+        "query_total": 3.2
+      }
+    },
+    {
+      "key": "encode/httpx#1833",
+      "gold": [
+        "httpx/_urls.py"
+      ],
+      "top20": [
+        "httpx/_client.py",
+        "httpx/_models.py"
+      ],
+      "n_ranked": 2,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1795.78,
+        "score": 8.56,
+        "query_total": 8.56
+      }
+    },
+    {
+      "key": "pallets/click#1885",
+      "gold": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/parser.py",
+        "src/click/types.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 17,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1397.91,
+        "score": 43.75,
+        "query_total": 43.75
+      }
+    },
+    {
+      "key": "pallets/click#1959",
+      "gold": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "top20": [
+        "src/click/decorators.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "ndcg@10": 0.6131471927654584
+      },
+      "timings_ms": {
+        "load_chunks": 1055.22,
+        "score": 3.54,
+        "query_total": 3.54
+      }
+    },
+    {
+      "key": "pallets/click#1961",
+      "gold": [
+        "src/click/types.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 265.13,
+        "score": 1.83,
+        "query_total": 1.83
+      }
+    },
+    {
+      "key": "pallets/click#1985",
+      "gold": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "top20": [
+        "src/click/decorators.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "ndcg@10": 0.6131471927654584
+      },
+      "timings_ms": {
+        "load_chunks": 316.68,
+        "score": 1.72,
+        "query_total": 1.72
+      }
+    },
+    {
+      "key": "pallets/click#1992",
+      "gold": [
+        "src/click/core.py",
+        "src/click/parser.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1319.17,
+        "score": 3.03,
+        "query_total": 3.03
+      }
+    },
+    {
+      "key": "pallets/click#2124",
+      "gold": [
+        "src/click/core.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 427.5,
+        "score": 1.86,
+        "query_total": 1.86
+      }
+    },
+    {
+      "key": "pallets/click#2149",
+      "gold": [
+        "src/click/core.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 261.81,
+        "score": 2.51,
+        "query_total": 2.51
+      }
+    },
+    {
+      "key": "pallets/click#2164",
+      "gold": [
+        "src/click/core.py",
+        "src/click/parser.py"
+      ],
+      "top20": [
+        "src/click/testing.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 65.15,
+        "score": 2.67,
+        "query_total": 2.67
+      }
+    },
+    {
+      "key": "pallets/click#2168",
+      "gold": [
+        "src/click/types.py"
+      ],
+      "top20": [
+        "src/click/types.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 195.37,
+        "score": 2.45,
+        "query_total": 2.45
+      }
+    },
+    {
+      "key": "pallets/click#2522",
+      "gold": [
+        "src/click/testing.py"
+      ],
+      "top20": [
+        "src/click/testing.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 1004.12,
+        "score": 13.08,
+        "query_total": 13.08
+      }
+    },
+    {
+      "key": "pallets/click#2590",
+      "gold": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/shell_completion.py",
+        "src/click/testing.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1015.57,
+        "score": 5.75,
+        "query_total": 5.75
+      }
+    },
+    {
+      "key": "pallets/click#2598",
+      "gold": [
+        "src/click/__init__.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1013.51,
+        "score": 2.77,
+        "query_total": 2.77
+      }
+    },
+    {
+      "key": "pallets/click#2621",
+      "gold": [
+        "src/click/types.py"
+      ],
+      "top20": [
+        "src/click/types.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 408.58,
+        "score": 2.07,
+        "query_total": 2.07
+      }
+    },
+    {
+      "key": "pallets/click#2626",
+      "gold": [
+        "src/click/termui.py"
+      ],
+      "top20": [
+        "src/click/termui.py",
+        "src/click/_termui_impl.py"
+      ],
+      "n_ranked": 2,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 753.42,
+        "score": 7.72,
+        "query_total": 7.72
+      }
+    },
+    {
+      "key": "pallets/click#2644",
+      "gold": [
+        "src/click/core.py",
+        "src/click/shell_completion.py"
+      ],
+      "top20": [
+        "src/click/core.py",
+        "src/click/shell_completion.py",
+        "src/click/types.py"
+      ],
+      "n_ranked": 3,
+      "n_files_in_index": 16,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 269.16,
+        "score": 12.97,
+        "query_total": 12.97
+      }
+    },
+    {
+      "key": "pallets/click#2761",
+      "gold": [
+        "src/click/testing.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 17,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1254.72,
+        "score": 4.85,
+        "query_total": 4.85
+      }
+    },
+    {
+      "key": "pallets/click#2790",
+      "gold": [
+        "src/click/exceptions.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 17,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 691.88,
+        "score": 8.46,
+        "query_total": 8.46
+      }
+    },
+    {
+      "key": "pallets/click#2809",
+      "gold": [
+        "src/click/termui.py"
+      ],
+      "top20": [
+        "src/click/termui.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 17,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 337.64,
+        "score": 10.21,
+        "query_total": 10.21
+      }
+    },
+    {
+      "key": "pallets/flask#3898",
+      "gold": [
+        "src/flask/ctx.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1579.33,
+        "score": 21.52,
+        "query_total": 21.52
+      }
+    },
+    {
+      "key": "pallets/flask#4053",
+      "gold": [
+        "src/flask/ctx.py"
+      ],
+      "top20": [
+        "src/flask/app.py",
+        "src/flask/ctx.py"
+      ],
+      "n_ranked": 2,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "timings_ms": {
+        "load_chunks": 1200.1,
+        "score": 11.73,
+        "query_total": 11.73
+      }
+    },
+    {
+      "key": "pallets/flask#4188",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 482.09,
+        "score": 1.75,
+        "query_total": 1.75
+      }
+    },
+    {
+      "key": "pallets/flask#4419",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/cli.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 132.46,
+        "score": 5.2,
+        "query_total": 5.2
+      }
+    },
+    {
+      "key": "pallets/flask#4453",
+      "gold": [
+        "src/flask/app.py"
+      ],
+      "top20": [
+        "src/flask/app.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 152.68,
+        "score": 4.14,
+        "query_total": 4.14
+      }
+    },
+    {
+      "key": "pallets/flask#4460",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [
+        "src/flask/cli.py",
+        "src/flask/app.py"
+      ],
+      "n_ranked": 2,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 145.77,
+        "score": 11.07,
+        "query_total": 11.07
+      }
+    },
+    {
+      "key": "pallets/flask#4474",
+      "gold": [
+        "src/flask/ctx.py",
+        "src/flask/testing.py"
+      ],
+      "top20": [
+        "src/flask/ctx.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.5,
+        "hit@5": 1.0,
+        "recall@5": 0.5,
+        "hit@10": 1.0,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "ndcg@10": 0.6131471927654584
+      },
+      "timings_ms": {
+        "load_chunks": 620.79,
+        "score": 7.05,
+        "query_total": 7.05
+      }
+    },
+    {
+      "key": "pallets/flask#4485",
+      "gold": [
+        "src/flask/sessions.py"
+      ],
+      "top20": [
+        "src/flask/sessions.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 147.71,
+        "score": 6.09,
+        "query_total": 6.09
+      }
+    },
+    {
+      "key": "pallets/flask#4559",
+      "gold": [
+        "src/flask/scaffold.py"
+      ],
+      "top20": [
+        "src/flask/scaffold.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 710.55,
+        "score": 6.74,
+        "query_total": 6.74
+      }
+    },
+    {
+      "key": "pallets/flask#4605",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 21,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1163.5,
+        "score": 5.18,
+        "query_total": 5.18
+      }
+    },
+    {
+      "key": "pallets/flask#4714",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/helpers.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 1199.6,
+        "score": 10.67,
+        "query_total": 10.67
+      }
+    },
+    {
+      "key": "pallets/flask#4715",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/cli.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 228.08,
+        "score": 5.36,
+        "query_total": 5.36
+      }
+    },
+    {
+      "key": "pallets/flask#4716",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/helpers.py",
+        "src/flask/scaffold.py",
+        "src/flask/sessions.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 314.78,
+        "score": 8.86,
+        "query_total": 8.86
+      }
+    },
+    {
+      "key": "pallets/flask#4831",
+      "gold": [
+        "src/flask/app.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 814.13,
+        "score": 4.8,
+        "query_total": 4.8
+      }
+    },
+    {
+      "key": "pallets/flask#4834",
+      "gold": [
+        "src/flask/blueprints.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 667.29,
+        "score": 13.24,
+        "query_total": 13.24
+      }
+    },
+    {
+      "key": "pallets/flask#4989",
+      "gold": [
+        "src/flask/config.py"
+      ],
+      "top20": [
+        "src/flask/config.py"
+      ],
+      "n_ranked": 1,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "ndcg@10": 1.0
+      },
+      "timings_ms": {
+        "load_chunks": 786.31,
+        "score": 6.04,
+        "query_total": 6.04
+      }
+    },
+    {
+      "key": "pallets/flask#4993",
+      "gold": [
+        "src/flask/app.py",
+        "src/flask/helpers.py",
+        "src/flask/scaffold.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 316.86,
+        "score": 4.97,
+        "query_total": 4.97
+      }
+    },
+    {
+      "key": "pallets/flask#5004",
+      "gold": [
+        "src/flask/cli.py"
+      ],
+      "top20": [],
+      "n_ranked": 0,
+      "n_files_in_index": 22,
+      "metrics": {
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "hit@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0
+      },
+      "timings_ms": {
+        "load_chunks": 871.79,
+        "score": 11.3,
+        "query_total": 11.3
+      }
+    }
+  ]
+}
