@@ -130,5 +130,10 @@ combine rankings.
 `localizer/` chunking, git reader, embeddings, BM25, fusion, pipeline. `tests/` unit tests.
 `docs/decisions.md` why each component was kept or dropped.
 
+## Planned extension
+
+After the pilot, I plan to add an agentic baseline: an LLM that explores the repository with search and
+read tools (a plain Python loop with a step budget), scored on the same issues and metrics, with cost and
+variance reported next to the retrieval pipeline. Not started; no results yet.
 
 *Author: Nischal Khanal, NIT Rourkela. Contact: nischal.khanal.x@gmail.com
