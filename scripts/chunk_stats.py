@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from eval.datasets_io import read_split  # noqa: E402
 from localizer.chunking import chunk_file  # noqa: E402
 from localizer.gitutil import list_source_files, read_blob  # noqa: E402
 
@@ -35,11 +36,7 @@ def main():
     if vpath.exists():
         verification = json.loads(vpath.read_text(encoding="utf-8"))
 
-    records = []
-    for split in ("dev", "test"):
-        for line in (DATA / f"issues_{split}.jsonl").read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                records.append(json.loads(line))
+    records = read_split("dev") + read_split("test")
 
     cache = {}  # (path, blob) -> chunks
     stats = defaultdict(lambda: {"issues": 0, "files": 0, "naive": 0, "ids": set(), "gold_missing": 0})
