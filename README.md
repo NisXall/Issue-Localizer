@@ -122,12 +122,13 @@ The frozen split is committed in `eval/datasets/`. Exact package versions are in
 Issue localization is a core step of repository-level program repair. SWE-bench (Jimenez et al., 2024) builds
 benchmarks from real GitHub issues and their merged fixes; Agentless (Xia et al., 2024) uses a localize-then-repair
 pipeline. BM25 is a classic lexical baseline, and reciprocal rank fusion (Cormack et al., 2009) is a simple way to
-combine rankings. *(Check each citation against the paper before relying on it.)*
+combine rankings. 
 
 ## Repository layout
 
 `eval/` dataset building, split, verification, metrics, experiment runner, configs, results.
 `localizer/` chunking, git reader, embeddings, BM25, fusion, pipeline. `tests/` unit tests.
 `docs/decisions.md` why each component was kept or dropped.
+
 
 *Author: Nischal Khanal, NIT Rourkela. Contact: nischal.khanal.x@gmail.com
