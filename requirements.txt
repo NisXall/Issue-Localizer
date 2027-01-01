@@ -7,4 +7,4 @@ tqdm
 sentence-transformers
 chromadb
 rank-bm25
-pytest
+pytestgoogle-genai

@@ -23,6 +23,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from eval.datasets_io import read_split
+
 ROOT = Path(__file__).parent
 REPOS_DIR = ROOT.parent / "repos_cache"
 DATA = ROOT / "datasets"
@@ -67,14 +69,11 @@ def verify(rec, d):
 def main():
     records = []
     for split in ("dev", "test"):
-        path = DATA / f"issues_{split}.jsonl"
-        if not path.exists():
-            sys.exit(f"Missing {path}. Run make_split first.")
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                r = json.loads(line)
-                r["split"] = split
-                records.append(r)
+        for r in read_split(split):
+            r["split"] = split
+            records.append(r)
+    if not records:
+        sys.exit("No split files found. Run make_split first.")
 
     dirs = {slug: ensure_clone(slug) for slug in sorted({r["repo"] for r in records})}
 

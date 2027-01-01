@@ -27,6 +27,7 @@ class ChunkSource:
     def __init__(self, repo_dir):
         self.repo_dir = Path(repo_dir)
         self._cache = {}  # (path, blob_sha) -> [Chunk]
+        self._blobs = {}  # sha -> {path: blob_sha}
 
     def chunks_at(self, sha):
         out = []
@@ -36,6 +37,14 @@ class ChunkSource:
                 self._cache[key] = chunk_file(path, read_blob(self.repo_dir, blob))
             out.extend(self._cache[key])
         return out
+
+
+    def file_text(self, sha, path):
+        """Text of one source file as of commit `sha` (None if it does not exist there)."""
+        if sha not in self._blobs:
+            self._blobs[sha] = dict(list_source_files(self.repo_dir, sha))
+        blob = self._blobs[sha].get(path)
+        return read_blob(self.repo_dir, blob) if blob else None
 
 
 class EmbeddingStore:

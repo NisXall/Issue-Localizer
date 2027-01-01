@@ -1,0 +1,9 @@
+name: G_agent
+method: agent
+embedding_model: all-MiniLM-L6-v2   # used by the search_code tool (same hybrid retrieval as C_hybrid)
+model: gemini-3.5-flash             # CHECK in Google AI Studio that this model is available on your free tier
+max_steps: 6
+max_rpm: 8                          # requests per minute; lower it if you hit rate limits
+search_k: 8
+rrf_k: 60
+pad_with_hybrid: false              # score only the agent's own list (fallback to hybrid if it gives none)

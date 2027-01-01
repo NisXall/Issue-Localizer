@@ -17,4 +17,4 @@ repos_cache/
 target_repo/
 
 # keep frozen datasets and results committed (do NOT ignore):
-#   eval/datasets/issues_dev.jsonl, issues_test.jsonl, eval/results/
+#   eval/datasets/issues_dev.jsonl, issues_test.jsonl, eval/results/llm_cache/

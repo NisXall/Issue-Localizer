@@ -1,0 +1,67 @@
+warning: in the working copy of 'eval/build_dataset.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/compare.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/configs/A_dense.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/configs/B_bm25.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/configs/C_hybrid.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/configs/C_hybrid_sum.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/configs/baseline_filename.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/configs/baseline_mention.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/datasets_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/extend_split.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/make_split.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/prepare_repos.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/review_sample.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/run_eval.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/aggregate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/baselines.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/chunking.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/embedder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/filters.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/fusion.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/gitutil.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/index.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'localizer/sparse.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/check_env.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/chunk_stats.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_chunking.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_compare.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_gitutil.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_retrieval.py', LF will be replaced by CRLF the next time Git touches it
+ eval/build_dataset.py               | 16 [32m++++[m[31m---[m
+ eval/compare.py                     |  2 [32m+[m[31m-[m
+ eval/configs/A_dense.yaml           |  2 [32m+[m[31m-[m
+ eval/configs/B_bm25.yaml            |  2 [32m+[m[31m-[m
+ eval/configs/C_hybrid.yaml          |  2 [32m+[m[31m-[m
+ eval/configs/C_hybrid_sum.yaml      |  2 [32m+[m[31m-[m
+ eval/configs/baseline_filename.yaml |  2 [32m+[m[31m-[m
+ eval/configs/baseline_mention.yaml  |  2 [32m+[m[31m-[m
+ eval/datasets_io.py                 |  2 [32m+[m[31m-[m
+ eval/extend_split.py                | 91 [32m+++++++++++++++++++++++++++++++++++++[m
+ eval/make_split.py                  |  4 [32m+[m[31m-[m
+ eval/metrics.py                     |  4 [32m+[m[31m-[m
+ eval/prepare_repos.py               | 17 [32m++++[m[31m---[m
+ eval/review_sample.py               | 22 [32m+++++[m[31m----[m
+ eval/run_eval.py                    | 87 [32m+++++++++++++++++++++++++++++[m[31m------[m
+ localizer/aggregate.py              |  2 [32m+[m[31m-[m
+ localizer/baselines.py              |  2 [32m+[m[31m-[m
+ localizer/chunking.py               |  2 [32m+[m[31m-[m
+ localizer/embedder.py               |  2 [32m+[m[31m-[m
+ localizer/filters.py                |  2 [32m+[m[31m-[m
+ localizer/fusion.py                 |  2 [32m+[m[31m-[m
+ localizer/gitutil.py                |  2 [32m+[m[31m-[m
+ localizer/index.py                  | 11 [32m++++[m[31m-[m
+ localizer/pipeline.py               | 80 [32m+++++++++++++++++++++++++++++[m[31m---[m
+ localizer/sparse.py                 |  2 [32m+[m[31m-[m
+ scripts/check_env.py                |  2 [32m+[m[31m-[m
+ scripts/chunk_stats.py              |  2 [32m+[m[31m-[m
+ tests/test_chunking.py              |  2 [32m+[m[31m-[m
+ tests/test_compare.py               |  2 [32m+[m[31m-[m
+ tests/test_gitutil.py               |  2 [32m+[m[31m-[m
+ tests/test_metrics.py               |  5 [32m+[m[31m-[m
+ tests/test_pipeline.py              |  2 [32m+[m[31m-[m
+ tests/test_retrieval.py             |  2 [32m+[m[31m-[m
+ 33 files changed, 308 insertions(+), 75 deletions(-)

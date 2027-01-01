@@ -23,6 +23,8 @@ import json
 import random
 from pathlib import Path
 
+from eval.datasets_io import read_split
+
 ROOT = Path(__file__).parent
 DATA = ROOT / "datasets"
 OUT = ROOT / "review"
@@ -32,26 +34,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--ext-only", action="store_true", help="sample only from the extension issues")
     args = ap.parse_args()
 
     rows = []
-    for name in ("issues_dev.jsonl", "issues_test.jsonl"):
-        for line in (DATA / name).read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                r = json.loads(line)
-                r["split"] = name.split("_")[1].split(".")[0]
-                rows.append(r)
+    for split in ("dev", "test"):
+        for r in read_split(split):
+            r["split"] = split
+            rows.append(r)
+    if args.ext_only:
+        rows = [r for r in rows if r["origin"] == "ext"]
+    suffix = "_ext" if args.ext_only else ""
 
     sample = random.Random(args.seed).sample(rows, min(args.n, len(rows)))
     OUT.mkdir(exist_ok=True)
 
-    with (OUT / "review_labels.csv").open("w", newline="", encoding="utf-8") as f:
+    with (OUT / f"review_labels{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "repo", "issue", "split", "verdict", "note"])
         for i, r in enumerate(sample, 1):
             w.writerow([i, r["repo"], r["issue_number"], r["split"], "", ""])
 
-    with (OUT / "review_sample.md").open("w", encoding="utf-8") as f:
+    with (OUT / f"review_sample{suffix}.md").open("w", encoding="utf-8") as f:
         for i, r in enumerate(sample, 1):
             body = (r["body"] or "").strip()
             if len(body) > 1200:
